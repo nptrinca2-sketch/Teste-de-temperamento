@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descubra Seu Temperamento</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            line-height: 1.5;
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .intro-section {
+            padding: 50px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+        }
+        
+        .intro-section h2 {
+            color: #333;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+        }
+        
+        .intro-section p {
+            color: #666;
+            font-size: 1.2em;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .benefit-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+        }
+        
+        .benefit-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .benefit-card p {
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .personal-info {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f8ff 100%);
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .personal-info h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .personal-info label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1em;
+        }
+        
+        .personal-info input, .personal-info select {
+            padding: 15px 18px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .personal-info input:focus, .personal-info select:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .question {
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+            border-left: 6px solid #667eea;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        
+        .question h3 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.4em;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #f0f4ff;
+            border-radius: 12px;
+            padding: 20px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+            transition: width 0.3s ease;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(8px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        }
+        
+        .option:hover::before {
+            width: 100%;
+        }
+        
+        .option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f2ff 100%);
+            transform: translateX(8px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+        
+        .option.selected::before {
+            width: 100%;
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 18px;
+            transform: scale(1.4);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .option-text {
+            position: relative;
+            z-index: 2;
+            font-size: 1.1em;
+            line-height: 1.5;
+            color: #333;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 35px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 15px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .btn-start {
+            font-size: 1.3em;
+            padding: 20px 50px;
+            margin: 30px auto;
+            display: block;
+        }
+        
+        .progress-container {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f4fd 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .progress-bar {
+            background: #e1e5e9;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            transition: width 0.5s ease;
+            border-radius: 6px;
+        }
+        
+        .progress-text {
+            font-weight: 700;
+            color: #333;
+            font-size: 1.2em;
+        }
+        
+        .temperament-result {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 25px;
+            padding: 50px;
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .temperament-result::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .temperament-title {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .temperament-subtitle {
+            font-size: 1.6em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .temperament-description {
+            font-size: 1.3em;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .characteristics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .char-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: left;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border-top: 5px solid #667eea;
+        }
+        
+        .char-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .char-card h4 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .char-card ul {
+            color: #666;
+            padding-left: 25px;
+        }
+        
+        .char-card li {
+            margin-bottom: 12px;
+            line-height: 1.5;
+            font-size: 1.1em;
+        }
+        
+        .scores-display {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e8f4fd 100%);
+            border-radius: 20px;
+            padding: 35px;
+            margin: 40px 0;
+            border: 2px solid #e1e5e9;
+        }
+        
+        .scores-display h3 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+        
+        .scores-chart {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        
+        .score-item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #f0f4ff;
+            transition: all 0.3s ease;
+        }
+        
+        .score-item:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+        
+        .score-item.dominant {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .score-name {
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .score-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .score-bar {
+            background: rgba(225, 229, 233, 0.5);
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        
+        .score-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+        
+        .insights-section {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e8f4fd 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+            border-left: 6px solid #667eea;
+        }
+        
+        .insights-section h3 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+        
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .insight-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .insight-card h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .insight-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .action-buttons {
+            text-align: center;
+            margin-top: 50px;
+            padding: 40px 0;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .report-info {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f4fd 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .report-info h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+        
+        .personal-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .personal-details p {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Principal -->
+        <div class="header">
+            <h1>🧠 Descubra Seu Temperamento</h1>
+            <p>Conheça-se melhor através da análise dos quatro temperamentos básicos e desenvolva seu potencial pessoal e profissional</p>
+        </div>
+        
+        <!-- Seção de Introdução -->
+        <div class="section active" id="intro-section">
+            <div class="intro-section">
+                <h2>Por que conhecer seu temperamento?</h2>
+                <p>O temperamento é a base da sua personalidade, influenciando como você pensa, sente e age. Descobrir seu perfil temperamental é o primeiro passo para o autoconhecimento e desenvolvimento pessoal.</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🎯</div>
+                        <h3>Autoconhecimento</h3>
+                        <p>Compreenda seus pontos fortes, desafios e padrões de comportamento únicos</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🚀</div>
+                        <h3>Desenvolvimento</h3>
+                        <p>Identifique áreas para crescimento pessoal e profissional baseadas no seu perfil</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🤝</div>
+                        <h3>Relacionamentos</h3>
+                        <p>Melhore sua comunicação e relacionamentos entendendo diferentes temperamentos</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💼</div>
+                        <h3>Carreira</h3>
+                        <p>Descubra ambientes de trabalho e funções que se alinham ao seu temperamento</p>
+                    </div>
+                </div>
+                
+                <button class="btn btn-start" onclick="showPersonalInfo()">
+                    ✨ Começar Teste Agora
+                </button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Seção de Informações Pessoais -->
+            <div class="section" id="personal-info-section">
+                <div class="personal-info">
+                    <h2>📝 Suas Informações</h2>
+                    <p style="text-align: center; margin-bottom: 30px; color: #666;">Compartilhe alguns dados para personalizar seu relatório de temperamento</p>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user-name">Nome Completo:</label>
+                            <input type="text" id="user-name" placeholder="Seu nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-age">Idade:</label>
+                            <input type="number" id="user-age" placeholder="Sua idade" min="16" max="80">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user-profession">Profissão/Área:</label>
+                            <input type="text" id="user-profession" placeholder="Sua profissão ou área de atuação">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-objective">Principal objetivo com o teste:</label>
+                            <select id="user-objective">
+                                <option value="">Selecione seu objetivo</option>
+                                <option value="autoconhecimento">Autoconhecimento pessoal</option>
+                                <option value="carreira">Desenvolvimento de carreira</option>
+                                <option value="relacionamentos">Melhorar relacionamentos</option>
+                                <option value="lideranca">Desenvolvimento de liderança</option>
+                                <option value="estudo">Estudos e aprendizagem</option>
+                                <option value="curiosidade">Curiosidade pessoal</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button class="btn" onclick="startTest()">🚀 Iniciar Teste de Temperamento</button>
+                </div>
+            </div>
+            
+            <!-- Seção do Questionário -->
+            <div class="section" id="questions-section">
+                <div class="progress-container">
+                    <div class="progress-text" id="progress-text">Pergunta 1 de 15</div>
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <p style="margin-top: 15px; color: #666;">Responda de forma intuitiva, escolhendo a opção que mais se parece com você na maioria das situações</p>
+                </div>
+                
+                <div id="question-container"></div>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn" onclick="previousQuestion()" id="prev-btn" style="display: none;">⬅️ Anterior</button>
+                    <button class="btn" onclick="nextQuestion()" id="next-btn" disabled>Próximo ➡️</button>
+                    <button class="btn" onclick="calculateResult()" id="finish-btn" style="display: none;">🎯 Ver Meu Resultado</button>
+                </div>
+            </div>
+            
+            <!-- Seção de Resultados -->
+            <div class="section" id="results-section">
+                <div id="result-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Em situações sociais, eu naturalmente:",
+                options: [
+                    { text: "Sou o centro das atenções, conto histórias e faço as pessoas rirem", type: "sanguineo", value: 3 },
+                    { text: "Prefiro conversas mais profundas com poucas pessoas", type: "melancolico", value: 3 },
+                    { text: "Assumo a liderança e organizo as atividades", type: "colerico", value: 3 },
+                    { text: "Fico mais quieto, mas participo quando me sinto à vontade", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Quando preciso tomar uma decisão importante:",
+                options: [
+                    { text: "Consulto amigos e familiares, considero o impacto emocional", type: "sanguineo", value: 3 },
+                    { text: "Analiso todos os detalhes e possíveis consequências cuidadosamente", type: "melancolico", value: 3 },
+                    { text: "Decido rapidamente baseado no que trará melhores resultados", type: "colerico", value: 3 },
+                    { text: "Tomo tempo para refletir e busco a opção mais estável", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Em situações de estresse ou pressão:",
+                options: [
+                    { text: "Fico agitado, procuro conversar com alguém ou me distrair", type: "sanguineo", value: 2 },
+                    { text: "Fico preocupado, analiso demais e posso me paralisar", type: "melancolico", value: 3 },
+                    { text: "Me torno mais determinado e focado em resolver o problema", type: "colerico", value: 3 },
+                    { text: "Mantenho a calma e procuro soluções práticas e seguras", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Meu ambiente de trabalho ideal seria:",
+                options: [
+                    { text: "Dinâmico, com muita interação, criatividade e flexibilidade", type: "sanguineo", value: 3 },
+                    { text: "Organizado, silencioso, onde posso me concentrar nos detalhes", type: "melancolico", value: 3 },
+                    { text: "Desafiador, onde posso liderar projetos e ver resultados rápidos", type: "colerico", value: 3 },
+                    { text: "Estável, colaborativo, com relacionamentos harmoniosos", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Quando alguém me critica:",
+                options: [
+                    { text: "Fico chateado inicialmente, mas logo esqueço e sigo em frente", type: "sanguineo", value: 2 },
+                    { text: "Levo muito a sério, reflito profundamente e posso me magoar", type: "melancolico", value: 3 },
+                    { text: "Avalio se a crítica é justa, se não for, defendo minha posição", type: "colerico", value: 2 },
+                    { text: "Aceito calmamente e procuro aprender com o feedback", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Em projetos e tarefas, eu tendo a:",
+                options: [
+                    { text: "Começar com entusiasmo, mas posso perder interesse no meio", type: "sanguineo", value: 2 },
+                    { text: "Planejar tudo detalhadamente antes de começar", type: "melancolico", value: 3 },
+                    { text: "Focar no objetivo final e trabalhar intensamente para alcançá-lo", type: "colerico", value: 3 },
+                    { text: "Trabalhar de forma constante e sistemática até terminar", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Minha forma preferida de comunicação é:",
+                options: [
+                    { text: "Expressiva, com gestos, histórias e exemplos pessoais", type: "sanguineo", value: 3 },
+                    { text: "Cuidadosa, precisa, com informações bem fundamentadas", type: "melancolico", value: 3 },
+                    { text: "Direta, objetiva, focada nos pontos principais", type: "colerico", value: 3 },
+                    { text: "Calma, respeitosa, ouvindo antes de falar", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Quando enfrento mudanças na vida:",
+                options: [
+                    { text: "Fico empolgado com as novas possibilidades e aventuras", type: "sanguineo", value: 3 },
+                    { text: "Preciso de tempo para processar e me adaptar gradualmente", type: "melancolico", value: 2 },
+                    { text: "Vejo as oportunidades e me adapto rapidamente se for vantajoso", type: "colerico", value: 2 },
+                    { text: "Prefiro estabilidade, mas me ajusto lentamente quando necessário", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Em relacionamentos pessoais, eu sou:",
+                options: [
+                    { text: "Caloroso, expressivo e gosto de demonstrar afeto", type: "sanguineo", value: 3 },
+                    { text: "Leal, profundo e espero o mesmo comprometimento dos outros", type: "melancolico", value: 3 },
+                    { text: "Protetor, determinado e quero resolver os problemas dos outros", type: "colerico", value: 2 },
+                    { text: "Estável, paciente e valorizo relacionamentos duradouros", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Minha maior motivação vem de:",
+                options: [
+                    { text: "Reconhecimento, aprovação e conexões sociais", type: "sanguineo", value: 3 },
+                    { text: "Fazer um trabalho de qualidade e ser valorizado pela excelência", type: "melancolico", value: 3 },
+                    { text: "Alcançar objetivos, vencer desafios e obter resultados", type: "colerico", value: 3 },
+                    { text: "Harmonia, segurança e relacionamentos estáveis", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Quando estou em um grupo de trabalho:",
+                options: [
+                    { text: "Animo o grupo, trago ideias criativas e mantenho o moral alto", type: "sanguineo", value: 3 },
+                    { text: "Contribuo com análises detalhadas e cuido da qualidade", type: "melancolico", value: 3 },
+                    { text: "Naturalmente assumo a liderança e direção do projeto", type: "colerico", value: 3 },
+                    { text: "Sou o pacificador, ajudo na colaboração e cooperação", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Minha relação com o tempo é:",
+                options: [
+                    { text: "Flexível, às vezes me atraso por me envolver em conversas", type: "sanguineo", value: 2 },
+                    { text: "Rigorosa, planejo tudo e fico estressado com atrasos", type: "melancolico", value: 3 },
+                    { text: "Eficiente, gosto de fazer as coisas rapidamente", type: "colerico", value: 3 },
+                    { text: "Consistente, prefiro um ritmo estável e previsível", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Quando cometo um erro:",
+                options: [
+                    { text: "Reconheço rapidamente, me desculpo e sigo em frente", type: "sanguineo", value: 2 },
+                    { text: "Me sinto muito mal, analiso o que deu errado detalhadamente", type: "melancolico", value: 3 },
+                    { text: "Foco em como consertar e evitar que aconteça novamente", type: "colerico", value: 3 },
+                    { text: "Aceito com tranquilidade e aprendo gradualmente", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Em momentos de lazer, eu prefiro:",
+                options: [
+                    { text: "Atividades sociais, festas, esportes em grupo", type: "sanguineo", value: 3 },
+                    { text: "Atividades culturais, leitura, música, arte", type: "melancolico", value: 3 },
+                    { text: "Esportes competitivos, desafios, atividades de aventura", type: "colerico", value: 3 },
+                    { text: "Atividades tranquilas, natureza, tempo com família", type: "fleumatico", value: 3 }
+                ]
+            },
+            {
+                question: "Minha abordagem para resolver conflitos é:",
+                options: [
+                    { text: "Tento amenizar a situação com humor e encontrar um meio-termo", type: "sanguineo", value: 3 },
+                    { text: "Analiso as causas profundas e busco soluções justas", type: "melancolico", value: 3 },
+                    { text: "Confronto diretamente para resolver logo a situação", type: "colerico", value: 3 },
+                    { text: "Evito conflitos e busco soluções pacíficas", type: "fleumatico", value: 3 }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answers = { sanguineo: 0, melancolico: 0, colerico: 0, fleumatico: 0 };
+        let userData = {};
+
+        function showPersonalInfo() {
+            document.getElementById('intro-section').classList.remove('active');
+            document.getElementById('personal-info-section').classList.add('active');
+        }
+
+        function startTest() {
+            // Coletar dados do usuário
+            userData.name = document.getElementById('user-name').value;
+            userData.age = document.getElementById('user-age').value;
+            userData.profession = document.getElementById('user-profession').value;
+            userData.objective = document.getElementById('user-objective').value;
+            
+            if (!userData.name) {
+                alert('Por favor, preencha seu nome para continuar.');
+                return;
+            }
+            
+            document.getElementById('personal-info-section').classList.remove('active');
+            document.getElementById('questions-section').classList.add('active');
+            showQuestion(0);
+        }
+
+        function showQuestion(index) {
+            const container = document.getElementById('question-container');
+            const question = questions[index];
+            
+            container.innerHTML = `
+                <div class="question">
+                    <h3>${question.question}</h3>
+                    <div class="options">
+                        ${question.options.map((option, i) => `
+                            <label class="option" onclick="selectOption(this, '${option.type}', ${option.value})">
+                                <input type="radio" name="q${index}" value="${i}">
+                                <div class="option-text">${option.text}</div>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            updateProgress();
+            updateButtons();
+        }
+
+        function selectOption(element, type, value) {
+            // Remove seleção anterior
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            // Armazena a resposta
+            answers[type] += value;
+            
+            // Habilita botão próximo
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+                document.getElementById('next-btn').disabled = true;
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = `Pergunta ${currentQuestion + 1} de ${questions.length}`;
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const finishBtn = document.getElementById('finish-btn');
+            
+            prevBtn.style.display = currentQuestion > 0 ? 'inline-block' : 'none';
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.style.display = 'none';
+                finishBtn.style.display = 'inline-block';
+            } else {
+                nextBtn.style.display = 'inline-block';
+                finishBtn.style.display = 'none';
+            }
+        }
+
+        function calculateResult() {
+            const maxScore = Math.max(...Object.values(answers));
+            const dominantTemperament = Object.keys(answers).find(key => answers[key] === maxScore);
+            
+            document.getElementById('questions-section').classList.remove('active');
+            document.getElementById('results-section').classList.add('active');
+            
+            showResult(dominantTemperament, answers);
+        }
+
+        function showResult(temperament, scores) {
+            const temperamentData = {
+                sanguineo: {
+                    title: "Sanguíneo",
+                    subtitle: "O Comunicador Entusiasta",
+                    description: "Você é uma pessoa naturalmente sociável, otimista e cheia de energia. Sua personalidade calorosa e expressiva atrai as pessoas, e você tem o dom de inspirar e motivar outros com seu entusiasmo contagiante.",
+                    strengths: ["Comunicativo e expressivo", "Otimista e entusiasta", "Flexível e adaptável", "Criativo e inovador", "Sociável e carismático", "Inspirador e motivador"],
+                    challenges: ["Pode ser impulsivo nas decisões", "Dificuldade com foco prolongado", "Tendência a procrastinar tarefas rotineiras", "Às vezes superficial em relacionamentos", "Pode ser desorganizado"],
+                    development: ["Desenvolva disciplina e organização pessoal", "Pratique a escuta ativa em relacionamentos", "Trabalhe o foco em projetos de longo prazo", "Cultive relacionamentos mais profundos", "Aprenda técnicas de gestão de tempo"],
+                    careers: ["Vendas e marketing", "Relações públicas", "Entretenimento e mídia", "Educação e treinamento", "Eventos e hospitalidade", "Coaching e consultoria"],
+                    relationships: ["Busca conexões emocionais e diversão", "Precisa de parceiros que apreciem sua expressividade", "Valoriza comunicação aberta e frequente", "Pode precisar de espaço para socializar"],
+                    tips: ["Use sua energia para inspirar equipes", "Desenvolva sistemas de organização simples", "Pratique mindfulness para melhorar o foco", "Estabeleça metas claras e celebre conquistas"]
+                },
+                melancolico: {
+                    title: "Melancólico",
+                    subtitle: "O Analista Perfeccionista",
+                    description: "Você é uma pessoa reflexiva, analítica e dedicada à excelência. Sua natureza detalhista e busca pela perfeição fazem de você alguém confiável e capaz de produzir trabalhos de alta qualidade.",
+                    strengths: ["Analítico e detalhista", "Perfeccionista e dedicado", "Leal e confiável", "Profundo e reflexivo", "Organizado e metódico", "Sensível e empático"],
+                    challenges: ["Tendência ao pessimismo", "Autocrítica excessiva", "Dificuldade com mudanças", "Pode ser muito lento para decidir", "Tendência ao isolamento"],
+                    development: ["Pratique o pensamento positivo", "Aprenda a aceitar 'bom o suficiente'", "Desenvolva flexibilidade e adaptabilidade", "Trabalhe a autocompaixão", "Cultive relacionamentos sociais"],
+                    careers: ["Pesquisa e análise", "Medicina e ciências", "Engenharia e arquitetura", "Arte e design", "Contabilidade e finanças", "Direito e justiça"],
+                    relationships: ["Valoriza lealdade e profundidade", "Precisa de tempo para construir confiança", "Busca relacionamentos significativos", "Pode ser sensível a críticas"],
+                    tips: ["Use sua atenção aos detalhes como vantagem competitiva", "Estabeleça prazos realistas para projetos", "Pratique a expressão de sentimentos positivos", "Desenvolva hobbies que tragam alegria"]
+                },
+                colerico: {
+                    title: "Colérico",
+                    subtitle: "O Líder Determinado",
+                    description: "Você é uma pessoa determinada, orientada a resultados e líder natural. Sua força de vontade e capacidade de tomar decisões rápidas fazem de você um excelente executor de projetos e metas ambiciosas.",
+                    strengths: ["Líder natural", "Orientado a resultados", "Determinado e persistente", "Eficiente e prático", "Toma decisões rapidamente", "Confiante e assertivo"],
+                    challenges: ["Pode ser impaciente com outros", "Tendência a ser controlador", "Dificuldade em relaxar", "Pode ignorar sentimentos dos outros", "Às vezes autoritário"],
+                    development: ["Desenvolva paciência e empatia", "Aprenda a delegar efetivamente", "Pratique a escuta ativa", "Trabalhe o equilíbrio vida-trabalho", "Cultive humildade e colaboração"],
+                    careers: ["Liderança executiva", "Empreendedorismo", "Gestão de projetos", "Consultoria estratégica", "Política e governo", "Esportes competitivos"],
+                    relationships: ["Valoriza lealdade e competência", "Precisa de parceiros independentes", "Aprecia honestidade direta", "Pode precisar trabalhar a expressão emocional"],
+                    tips: ["Use sua liderança para inspirar, não intimidar", "Pratique a delegação como forma de desenvolver outros", "Reserve tempo para relacionamentos pessoais", "Aprenda técnicas de relaxamento e desestresse"]
+                },
+                fleumatico: {
+                    title: "Fleumático",
+                    subtitle: "O Pacificador Estável",
+                    description: "Você é uma pessoa calma, estável e naturalmente diplomática. Sua capacidade de manter a harmonia e trabalhar de forma consistente faz de você um mediador nato e um parceiro confiável.",
+                    strengths: ["Calmo e estável", "Diplomático e pacificador", "Leal e confiável", "Paciente e tolerante", "Bom ouvinte", "Trabalha bem em equipe"],
+                    challenges: ["Pode ser passivo demais", "Resistente a mudanças", "Dificuldade em tomar decisões", "Pode evitar conflitos necessários", "Às vezes procrastina"],
+                    development: ["Desenvolva assertividade", "Pratique a tomada de decisão", "Abrace mudanças como oportunidades", "Aprenda a lidar com conflitos construtivos", "Estabeleça metas pessoais"],
+                    careers: ["Recursos humanos", "Mediação e counseling", "Educação e cuidados", "Administração e suporte", "Serviço social", "Saúde e bem-estar"],
+                    relationships: ["Valoriza harmonia e estabilidade", "Busca relacionamentos duradouros", "Precisa de parceiros que tomem iniciativa", "Oferece apoio incondicional"],
+                    tips: ["Use sua estabilidade como âncora para outros", "Pratique expressar suas opiniões mais frequentemente", "Desenvolva hobbies que o desafiem", "Aprenda a ver mudanças como crescimento"]
+                }
+            };
+            
+            const data = temperamentData[temperament];
+            const maxScore = Math.max(...Object.values(scores));
+            
+            // Criar combinações de temperamento
+            const secondaryTemperament = getSecondaryTemperament(scores, temperament);
+            
+            document.getElementById('result-content').innerHTML = `
+                <div class="temperament-result">
+                    <div class="temperament-title">${data.title}</div>
+                    <div class="temperament-subtitle">${data.subtitle}</div>
+                    <div class="temperament-description">${data.description}</div>
+                </div>
+                
+                <div class="report-info">
+                    <h3>📋 Seu Perfil Completo</h3>
+                    <div class="personal-details">
+                        <p><strong>Nome:</strong> ${userData.name}</p>
+                        ${userData.age ? `<p><strong>Idade:</strong> ${userData.age} anos</p>` : ''}
+                        ${userData.profession ? `<p><strong>Profissão:</strong> ${userData.profession}</p>` : ''}
+                        ${userData.objective ? `<p><strong>Objetivo:</strong> ${getObjectiveText(userData.objective)}</p>` : ''}
+                        <p><strong>Data:</strong> ${new Date().toLocaleDateString('pt-BR')}</p>
+                        <p><strong>Temperamento Dominante:</strong> ${data.title}</p>
+                        ${secondaryTemperament ? `<p><strong>Temperamento Secundário:</strong> ${secondaryTemperament}</p>` : ''}
+                    </div>
+                </div>
+                
+                <div class="scores-display">
+                    <h3>📊 Seus Resultados Detalhados</h3>
+                    <div class="scores-chart">
+                        ${Object.entries(scores).map(([key, value]) => {
+                            const names = {sanguineo: 'Sanguíneo', melancolico: 'Melancólico', colerico: 'Colérico', fleumatico: 'Fleumático'};
+                            const percentage = (value / maxScore) * 100;
+                            const isDominant = key === temperament;
+                            return `
+                                <div class="score-item ${isDominant ? 'dominant' : ''}">
+                                    <div class="score-name">${names[key]}</div>
+                                    <div class="score-value">${value}</div>
+                                    <small>pontos (${Math.round(percentage)}%)</small>
+                                    <div class="score-bar">
+                                        <div class="score-fill" style="width: ${percentage}%; background: ${isDominant ? 'rgba(255,255,255,0.9)' : 'linear-gradient(90deg, #667eea, #764ba2)'};"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                
+                <div class="characteristics-grid">
+                    <div class="char-card">
+                        <h4>💪 Seus Pontos Fortes</h4>
+                        <ul>
+                            ${data.strengths.map(strength => `<li>${strength}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="char-card">
+                        <h4>🎯 Áreas para Desenvolvimento</h4>
+                        <ul>
+                            ${data.challenges.map(challenge => `<li>${challenge}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="char-card">
+                        <h4>🚀 Plano de Desenvolvimento</h4>
+                        <ul>
+                            ${data.development.map(dev => `<li>${dev}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="char-card">
+                        <h4>💼 Carreiras Ideais</h4>
+                        <ul>
+                            ${data.careers.map(career => `<li>${career}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="insights-section">
+                    <h3>💡 Insights Personalizados para Você</h3>
+                    <div class="insights-grid">
+                        <div class="insight-card">
+                            <h4>🤝 Relacionamentos</h4>
+                            <p>${data.relationships.join('. ')}</p>
+                        </div>
+                        <div class="insight-card">
+                            <h4>💡 Dicas Práticas</h4>
+                            <p>${data.tips.join('. ')}</p>
+                        </div>
+                        <div class="insight-card">
+                            <h4>🎯 Próximos Passos</h4>
+                            <p>${getPersonalizedNextSteps(temperament, userData)}</p>
+                        </div>
+                        <div class="insight-card">
+                            <h4>🌟 Seu Diferencial</h4>
+                            <p>${getPersonalDifferential(temperament)}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="insights-section">
+                    <h3>📈 Como Aplicar Seu Temperamento</h3>
+                    <div class="insights-grid">
+                        ${userData.objective ? `
+                            <div class="insight-card">
+                                <h4>🎯 Para ${getObjectiveText(userData.objective)}</h4>
+                                <p>${getObjectiveGuidance(temperament, userData.objective)}</p>
+                            </div>
+                        ` : ''}
+                        <div class="insight-card">
+                            <h4>💼 No Trabalho</h4>
+                            <p>${getWorkGuidance(temperament)}</p>
+                        </div>
+                        <div class="insight-card">
+                            <h4>👨‍👩‍👧‍👦 Em Relacionamentos</h4>
+                            <p>${getRelationshipGuidance(temperament)}</p>
+                        </div>
+                        <div class="insight-card">
+                            <h4>📚 No Aprendizado</h4>
+                            <p>${getLearningGuidance(temperament)}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn" onclick="printReport()">🖨️ Salvar Relatório</button>
+                    <button class="btn" onclick="shareResults()">📤 Compartilhar</button>
+                    <button class="btn" onclick="restartTest()">🔄 Fazer Novo Teste</button>
+                    <button class="btn" onclick="scheduleConsultation()">📅 Agendar Consulta</button>
+                </div>
+            `;
+        }
+
+        function getSecondaryTemperament(scores, primary) {
+            const sortedScores = Object.entries(scores)
+                .filter(([key, value]) => key !== primary)
+                .sort((a, b) => b[1] - a[1]);
+            
+            if (sortedScores.length > 0 && sortedScores[0][1] > 0) {
+                const names = {sanguineo: 'Sanguíneo', melancolico: 'Melancólico', colerico: 'Colérico', fleumatico: 'Fleumático'};
+                return names[sortedScores[0][0]];
+            }
+            return null;
+        }
+
+        function getObjectiveText(objective) {
+            const objectives = {
+                autoconhecimento: 'Autoconhecimento pessoal',
+                carreira: 'Desenvolvimento de carreira',
+                relacionamentos: 'Melhorar relacionamentos',
+                lideranca: 'Desenvolvimento de liderança',
+                estudo: 'Estudos e aprendizagem',
+                curiosidade: 'Curiosidade pessoal'
+            };
+            return objectives[objective] || objective;
+        }
+
+        function getPersonalizedNextSteps(temperament, userData) {
+            const steps = {
+                sanguineo: `Como ${userData.name}, sua energia natural pode ser canalizada para networking e construção de relacionamentos. Foque em desenvolver disciplina para maximizar seu potencial criativo.`,
+                melancolico: `Sua natureza analítica, ${userData.name}, é um grande trunfo. Use-a para se especializar em sua área e tornar-se uma referência em qualidade e excelência.`,
+                colerico: `${userData.name}, sua liderança natural pode abrir muitas portas. Desenvolva sua inteligência emocional para se tornar um líder ainda mais eficaz e inspirador.`,
+                fleumatico: `Sua estabilidade, ${userData.name}, é valiosa em um mundo acelerado. Pratique ser mais assertivo para que sua voz seja ouvida e suas contribuições reconhecidas.`
+            };
+            return steps[temperament];
+        }
+
+        function getPersonalDifferential(temperament) {
+            const differentials = {
+                sanguineo: 'Sua habilidade de conectar pessoas e inspirar equipes com entusiasmo genuíno é rara e valiosa no mundo atual.',
+                melancolico: 'Sua busca pela excelência e atenção aos detalhes garantem qualidade superior em tudo que você faz.',
+                colerico: 'Sua capacidade de ver oportunidades e agir rapidamente o torna um verdadeiro agente de mudança.',
+                fleumatico: 'Sua capacidade de manter a calma e harmonia em situações desafiadoras é uma habilidade muito valorizada.'
+            };
+            return differentials[temperament];
+        }
+
+        function getObjectiveGuidance(temperament, objective) {
+            const guidance = {
+                autoconhecimento: {
+                    sanguineo: 'Continue explorando suas paixões e talentos naturais. Pratique autoobservação para entender melhor seus padrões comportamentais.',
+                    melancolico: 'Use sua tendência reflexiva para aprofundar o autoconhecimento através de journaling e meditação.',
+                    colerico: 'Combine sua determinação com momentos de reflexão para um autoconhecimento mais profundo.',
+                    fleumatico: 'Dedique tempo regular para autorreflexão e não tenha medo de explorar aspectos mais profundos de si mesmo.'
+                },
+                carreira: {
+                    sanguineo: 'Busque carreiras que envolvam pessoas e criatividade. Sua habilidade de comunicação é seu maior ativo.',
+                    melancolico: 'Especialize-se em sua área e torne-se uma referência em qualidade. Sua atenção aos detalhes é muito valiosa.',
+                    colerico: 'Procure posições de liderança onde possa implementar mudanças e ver resultados concretos.',
+                    fleumatico: 'Busque ambientes colaborativos onde sua estabilidade e confiabilidade sejam valorizadas.'
+                }
+            };
+            return guidance[objective] ? guidance[objective][temperament] : 'Continue desenvolvendo suas características naturais alinhadas com seus objetivos.';
+        }
+
+        function getWorkGuidance(temperament) {
+            const guidance = {
+                sanguineo: 'Busque projetos colaborativos e use sua criatividade. Estabeleça sistemas para manter o foco em tarefas longas.',
+                melancolico: 'Use sua atenção aos detalhes como vantagem competitiva. Peça feedback regular e celebre suas conquistas.',
+                colerico: 'Procure oportunidades de liderança e projetos desafiadores. Desenvolva paciência com processos mais lentos.',
+                fleumatico: 'Valorize sua confiabilidade e seja mais assertivo sobre suas ideias e contribuições.'
+            };
+            return guidance[temperament];
+        }
+
+        function getRelationshipGuidance(temperament) {
+            const guidance = {
+                sanguineo: 'Equilibre sua sociabilidade com momentos de escuta profunda. Invista em relacionamentos de qualidade.',
+                melancolico: 'Permita-se ser mais vulnerável e expressar sentimentos positivos com mais frequência.',
+                colerico: 'Pratique a paciência e demonstre mais interesse genuíno pelos sentimentos dos outros.',
+                fleumatico: 'Seja mais expressivo sobre seus sentimentos e não tenha medo de tomar iniciativas nos relacionamentos.'
+            };
+            return guidance[temperament];
+        }
+
+        function getLearningGuidance(temperament) {
+            const guidance = {
+                sanguineo: 'Use métodos visuais e interativos. Estude em grupos e varie as técnicas para manter o interesse.',
+                melancolico: 'Aproveite sua capacidade de concentração profunda. Crie cronogramas detalhados e ambientes organizados.',
+                colerico: 'Foque em aprendizados práticos e aplicáveis. Estabeleça metas claras e prazos para se manter motivado.',
+                fleumatico: 'Mantenha um ritmo consistente de estudos e busque ambientes calmos e estruturados.'
+            };
+            return guidance[temperament];
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        function shareResults() {
+            if (navigator.share) {
+                navigator.share({
+                    title: `Meu Temperamento: ${document.querySelector('.temperament-title').textContent}`,
+                    text: 'Acabei de descobrir meu temperamento! Que tal você também descobrir o seu?'
+                });
+            } else {
+                alert('Resultado pronto para compartilhamento! Copie o link da página ou use a função imprimir.');
+            }
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            answers = { sanguineo: 0, melancolico: 0, colerico: 0, fleumatico: 0 };
+            userData = {};
+            
+            document.getElementById('results-section').classList.remove('active');
+            document.getElementById('intro-section').classList.add('active');
+            
+            // Limpar campos
+            document.getElementById('user-name').value = '';
+            document.getElementById('user-age').value = '';
+            document.getElementById('user-profession').value = '';
+            document.getElementById('user-objective').value = '';
+        }
+
+        function scheduleConsultation() {
+            alert('Funcionalidade de agendamento - integrar com seu sistema de consultas/coaching.');
+        }
+    </script>
+</body>
+</html>
